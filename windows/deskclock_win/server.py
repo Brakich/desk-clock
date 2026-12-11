@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from websockets.asyncio.server import Server, ServerConnection, serve
 from websockets.exceptions import ConnectionClosed
 
-from deskclock_win import protocol
+from deskclock_win import pc_control, protocol
 from deskclock_win.protocol import Claude, Hello, Media, Note, Pair
 from deskclock_win.storage import Gif
 
@@ -181,6 +181,11 @@ class PhoneServer:
         async for raw in peer.ws:
             if isinstance(raw, bytes):
                 await self._binary(peer, raw)
+                continue
+            # Команды управления ПК: lock/unlock/shutdown. Обрабатываются отдельно
+            # от protocol.parse_phone, поэтому существующие типы (Hello/Pair/Media/Note)
+            # и их тесты не трогаются.
+            if pc_control.dispatch(raw, peer.device):
                 continue
             message = protocol.parse_phone(raw)
             if isinstance(message, Claude):
