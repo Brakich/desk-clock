@@ -245,8 +245,7 @@ class LinkClient(
 
             override fun onMessage(webSocket: WebSocket, text: String) {
 		if (PcBus.take(text)) return
- 		val message = MacMessage.parse(text, System.currentTimeMillis()) ?: return
-                events.trySend(Event.Text(text))
+                 events.trySend(Event.Text(text))
             }
 
             override fun onMessage(webSocket: WebSocket, bytes: ByteString) {

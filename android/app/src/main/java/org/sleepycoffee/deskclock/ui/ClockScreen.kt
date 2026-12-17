@@ -5,7 +5,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import org.sleepycoffee.deskclock.pc.PcBus
 import org.sleepycoffee.deskclock.pc.PcPrefs
-import org.sleepycoffee.deskclock.pc.RemoteSettings
+import org.sleepycoffee.deskclock.nothing.LockPane
+import org.sleepycoffee.deskclock.nothing.PasswordPrompt
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
