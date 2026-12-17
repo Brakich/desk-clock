@@ -1,5 +1,5 @@
 package org.sleepycoffee.deskclock.link
-
+import org.sleepycoffee.deskclock.pc.PcBus
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
@@ -161,6 +161,9 @@ class LinkClient(
     fun answerClaude(id: String, allow: Boolean): Boolean = send(PhoneMessages.claude(id, allow))
 
     fun media(command: MediaCommand): Boolean = send(PhoneMessages.media(command))
+	fun pcRaw(text: String) {
+        	send(text)
+    }
 
     private fun send(text: String): Boolean = socket?.send(text) ?: false
 
@@ -241,6 +244,8 @@ class LinkClient(
             }
 
             override fun onMessage(webSocket: WebSocket, text: String) {
+		if (PcBus.take(text)) return
+ 		val message = MacMessage.parse(text, System.currentTimeMillis()) ?: return
                 events.trySend(Event.Text(text))
             }
 

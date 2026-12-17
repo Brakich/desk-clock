@@ -33,6 +33,7 @@ class TrayActions:
     choose_gif: Callable[[], None]
     clear_gif: Callable[[], None]
     open_notes: Callable[[], None]
+    open_settings: Callable[[], None]
     autostart: Callable[[], bool]
     toggle_autostart: Callable[[], None]
     quit: Callable[[], None]
@@ -48,6 +49,7 @@ def build_icon(actions: TrayActions) -> pystray.Icon:
         yield pystray.MenuItem("Выбрать гифку…", lambda: actions.choose_gif())
         yield pystray.MenuItem("Убрать гифку", lambda: actions.clear_gif(), enabled=name is not None)
         yield pystray.MenuItem("Открыть голосовые заметки", lambda: actions.open_notes())
+        yield pystray.MenuItem("Настройки часов…", lambda: actions.open_settings())
         yield pystray.Menu.SEPARATOR
         yield pystray.MenuItem("Подключить телефон…", lambda: actions.pair_help(), default=True)
         yield pystray.MenuItem("Отвязать все телефоны…", lambda: actions.forget_phones())

@@ -1,5 +1,11 @@
 package org.sleepycoffee.deskclock.ui
-
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import org.sleepycoffee.deskclock.pc.PcBus
+import org.sleepycoffee.deskclock.pc.PcPrefs
+import org.sleepycoffee.deskclock.pc.RemoteSettings
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -91,6 +97,7 @@ fun ClockScreen(vm: ClockViewModel, onMic: () -> Unit, onSecret: () -> Unit) {
     val macNow = state?.macNow(now) ?: now
     val claude = ClaudeView.from(link, state?.claude, macNow)
 
+
     DesignCanvas { CompositionLocalProvider(LocalTourTargets provides tourTargets) {
         Row(
             Modifier.fillMaxSize().background(Palette.ground).padding(14.dp),
@@ -99,6 +106,7 @@ fun ClockScreen(vm: ClockViewModel, onMic: () -> Unit, onSecret: () -> Unit) {
             Column(Modifier.width(236.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 ClockCard(now, weather, recording, pendingNotes > 0, onMic, onSecret)
                 InfoCard(state, macNow, Modifier.weight(1f))
+                                LockCard(vm, connected)
             }
             CenterPane(
                 view = claude,
@@ -508,5 +516,45 @@ private fun RingingOverlay(now: Long, weather: Weather?, onSnooze: () -> Unit, o
                 contentAlignment = Alignment.Center,
             ) { Label("Выключить", 17.sp, weight = FontWeight.SemiBold, color = Color(0xFFF7D9B5)) }
         }
+    }
+}
+
+@Composable
+private fun LockCard(vm: ClockViewModel, connected: Boolean) {
+    var prompt by remember { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxWidth().clip(CardShape).background(Palette.card)
+            .padding(vertical = 14.dp, horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(Modifier.size(92.dp)) {
+            LockPane(
+                connected = connected,
+                cardColor = Color.Transparent,
+                inkColor = Palette.ink,
+                dimColor = Palette.dim,
+                accent = Palette.red,
+                holdMillis = 1200L,
+                doubleTapMillis = 1000L,
+                onLock = { vm.lockPc() },
+                onUnlock = { prompt = true },
+                onShutdown = { vm.shutdownPc() },
+            )
+        }
+        Text(
+            if (connected) "тап — блокировка · двойной тап — разблокировка" else "подключите компьютер",
+            color = Palette.muted, fontSize = 12.sp, maxLines = 2, textAlign = TextAlign.Center,
+        )
+    }
+    if (prompt) {
+        PasswordPrompt(
+            cardColor = Palette.card,
+            innerColor = Color.Black.copy(alpha = 0.4f),
+            inkColor = Palette.ink,
+            mutedColor = Palette.muted,
+            onSave = { pw -> vm.savePassword(pw); vm.unlockPc(pw); prompt = false },
+            onSkip = { prompt = false },
+        )
     }
 }

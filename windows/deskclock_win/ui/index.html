@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>DeskClock</title>
+<style>
+:root{--bg:#0B0B0B;--card:#141414;--inner:#1C1C1C;--line:#262626;--line2:#343434;
+--ink:#fff;--mut:#9A9A9A;--dim:#616161;--red:#E8232A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 "Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header b{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+header .sp{flex:1}
+#st{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+main{padding:18px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g{background:var(--card);border-radius:18px;padding:16px}
+.gt{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:13px}
+.f{margin-bottom:13px}.f:last-child{margin-bottom:0}
+label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;
+text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+label b{color:var(--ink)}
+input[type=range]{width:100%;-webkit-appearance:none;background:transparent;height:18px}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;
+border-radius:50%;background:var(--ink);margin-top:-6px}
+select{width:100%;height:34px;border-radius:999px;border:1px solid var(--line2);
+background:var(--inner);color:var(--ink);font:inherit;padding:0 13px}
+.s{display:flex;align-items:center;justify-content:space-between;min-height:38px;
+padding:7px 12px;border-radius:13px;background:var(--inner);margin-bottom:6px}
+.s:last-child{margin-bottom:0}
+.t{width:40px;height:22px;border-radius:999px;background:var(--line2);position:relative;
+border:none;cursor:pointer;transition:.2s}
+.t::after{content:"";position:absolute;top:4px;left:4px;width:14px;height:14px;
+border-radius:50%;background:var(--mut);transition:.2s}
+.t[aria-pressed=true]{background:var(--ink)}
+.t[aria-pressed=true]::after{left:22px;background:var(--bg)}
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.th{border:1px solid var(--line2);border-radius:13px;background:var(--inner);color:var(--ink);
+padding:11px;cursor:pointer;font:inherit;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.th.on{border-color:var(--red)}
+button.b{border:1px solid var(--line2);background:var(--inner);color:var(--ink);
+border-radius:999px;height:34px;font:inherit;font-size:10px;letter-spacing:.12em;
+text-transform:uppercase;cursor:pointer;width:100%;margin-top:10px}
+</style></head><body>
+<header><b>DeskClock — настройки часов</b><span class="sp"></span><span id="st">подключение…</span></header>
+<main>
+ <div class="g"><div class="gt">Оформление</div>
+  <div class="themes" id="th"></div>
+  <div class="f" style="margin-top:13px"><label>Скругление <b id="vradius"></b></label><input type="range" id="radius" min="0" max="34"></div>
+  <div class="f"><label>Размер цифр <b id="vclock"></b></label><input type="range" id="clock" min="42" max="72"></div>
+  <div class="f"><label>Яркость <b id="vbright"></b></label><input type="range" id="bright" min="30" max="100"></div>
+ </div>
+ <div class="g"><div class="gt">Экран</div>
+  <div class="s">24 часа<button class="t" id="h24"></button></div>
+  <div class="s">Мигание двоеточия<button class="t" id="blink"></button></div>
+  <div class="s">Точечные секунды<button class="t" id="secs"></button></div>
+  <div class="s">Подсказки жестов<button class="t" id="hints"></button></div>
+  <div class="s">Показывать плеер<button class="t" id="media"></button></div>
+ </div>
+ <div class="g"><div class="gt">Жесты и замок</div>
+  <div class="f"><label>Двойное нажатие, мс <b id="vdt"></b></label><input type="range" id="dt" min="150" max="600" step="10"></div>
+  <div class="f"><label>Удержание, мс <b id="vhold"></b></label><input type="range" id="hold" min="600" max="2500" step="50"></div>
+  <div class="f"><label>Порог свайпа <b id="vswipe"></b></label><input type="range" id="swipe" min="40" max="180" step="5"></div>
+  <div class="s">Выключение удержанием<button class="t" id="shutdown"></button></div>
+  <div class="s">Требовать пароль<button class="t" id="needPw"></button></div>
+ </div>
+ <div class="g"><div class="gt">Уведомления</div>
+  <div class="s">Перехватывать<button class="t" id="notif"></button></div>
+  <div class="s">Не беспокоить<button class="t" id="dnd"></button></div>
+  <div class="f" style="margin-top:12px"><label>Хранить не больше <b id="vmax"></b></label><input type="range" id="max" min="3" max="20"></div>
+ </div>
+ <div class="g"><div class="gt">Гифка</div>
+  <div class="f"><label>Вписывание</label><select id="gifFit">
+   <option value="contain">Вписать целиком</option><option value="cover">Заполнить</option>
+   <option value="fill">Растянуть</option></select></div>
+  <div class="f"><label>Масштаб <b id="vgifZoom"></b></label><input type="range" id="gifZoom" min="50" max="220" step="5"></div>
+  <div class="f"><label>Скругление <b id="vgifRadius"></b></label><input type="range" id="gifRadius" min="0" max="34"></div>
+  <div class="s">Автопроигрывание<button class="t" id="gifAuto"></button></div>
+  <button class="b" id="reset">Сбросить всё</button>
+ </div>
+</main>
+<script>
+var R=["radius","clock","bright","dt","hold","swipe","max","gifZoom","gifRadius"];
+var T=["h24","blink","secs","hints","media","shutdown","needPw","notif","dnd","gifAuto"];
+var TH=[["nothing","Nothing"],["paper","Paper"],["carbon","Carbon"],["void","Void"]];
+var S={};
+function api(){return window.pywebview&&window.pywebview.api;}
+function st(t){document.getElementById("st").textContent=t;}
+function draw(){
+ R.forEach(function(k){var i=document.getElementById(k);if(!i)return;
+  i.value=S[k];document.getElementById("v"+k).textContent=S[k];});
+ T.forEach(function(k){var b=document.getElementById(k);
+  if(b)b.setAttribute("aria-pressed",String(!!S[k]));});
+ document.getElementById("gifFit").value=S.gifFit||"contain";
+ var h=document.getElementById("th");h.innerHTML="";
+ TH.forEach(function(p){var b=document.createElement("button");
+  b.className="th"+(S.theme===p[0]?" on":"");b.textContent=p[1];
+  b.onclick=function(){push("theme",p[0]);};h.appendChild(b);});
+}
+function push(k,v){S[k]=v;draw();
+ if(api())api().set_setting(k,v).then(function(n){S=n;draw();st("отправлено на часы");
+  setTimeout(function(){st("синхронизировано");},1200);});}
+R.forEach(function(k){var i=document.getElementById(k);if(!i)return;
+ i.oninput=function(){document.getElementById("v"+k).textContent=i.value;};
+ i.onchange=function(){push(k,parseInt(i.value,10));};});
+T.forEach(function(k){var b=document.getElementById(k);
+ if(b)b.onclick=function(){push(k,!S[k]);};});
+document.getElementById("gifFit").onchange=function(e){push("gifFit",e.target.value);};
+document.getElementById("reset").onclick=function(){
+ if(api())api().reset().then(function(n){S=n;draw();st("сброшено");});};
+window.addEventListener("pywebviewready",function(){
+ api().get_settings().then(function(n){S=n;draw();st("синхронизировано");});});
+</script></body></html>

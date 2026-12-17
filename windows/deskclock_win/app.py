@@ -18,6 +18,8 @@ from deskclock_win.bonjour import Announcer, local_addresses
 from deskclock_win.config import Config, load_or_create, support_dir
 from deskclock_win.feeds import Music, Ping
 from deskclock_win.protocol import Note
+from deskclock_win.nothing_settings import NothingSettings
+from deskclock_win.settings_window import open_settings_window
 from deskclock_win.server import PAIR_TIMEOUT, PairRequest, PeerInfo, PhoneServer
 from deskclock_win.storage import GifError, GifStore, VoiceNotes
 
@@ -34,6 +36,9 @@ class App:
         self.config = config
         self.name = computer_name()
         self.gifs = GifStore(support_dir() / "gif")
+        self.nothing = NothingSettings(
+            support_dir(), on_change=lambda _values: self.submit(self.server.broadcast_frame(self.nothing.frame()))
+        )
         self.notes = VoiceNotes(Path(config.notes_folder).expanduser())
         self.loop = asyncio.new_event_loop()
         self.music = Music(on_change=lambda _m: self._broadcast_soon())
@@ -110,6 +115,10 @@ class App:
             self.icon.update_menu()
 
     # MARK: меню в трее
+
+    def open_settings(self) -> None:
+        """Окно настроек часов в стиле Nothing — кадр улетает на телефон при каждом изменении."""
+        open_settings_window(self.nothing)
 
     def status_lines(self) -> list[str]:
         lines = [f"Часы на связи: {p.device} · {p.via}" for p in self.server.peers] or ["Часы не подключены"]
@@ -238,6 +247,7 @@ def main() -> None:
         choose_gif=app.choose_gif,
         clear_gif=app.clear_gif,
         open_notes=app.open_notes,
+        open_settings=self.open_settings,
         autostart=dialogs.autostart_enabled,
         toggle_autostart=app.toggle_autostart,
         quit=app.quit,

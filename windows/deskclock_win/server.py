@@ -223,6 +223,11 @@ class PhoneServer:
                 await peer.ws.send(protocol.gif(gif.sha, gif.name, len(gif.data)))
                 await peer.ws.send(gif.data)
 
+    async def broadcast_frame(self, frame: str) -> None:
+        """Кадр для подключённых телефонов — Android отдаёт его в PcBus без разбора протокола."""
+        for peer in [p for p in self._peers if p.device is not None]:
+            await self._send(peer, frame)
+
     async def _send(self, peer: _Peer, text: str) -> None:
         async with peer.lock:
             try:

@@ -1,5 +1,6 @@
 package org.sleepycoffee.deskclock
-
+import org.sleepycoffee.deskclock.pc.PcMessages
+import org.sleepycoffee.deskclock.pc.PcPrefs
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -127,10 +128,20 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
 
     fun cancelPairing() = graph.link.cancelPairing()
 
-    fun media(command: MediaCommand) {
-        graph.link.media(command)
-    }
+   fun media(command: MediaCommand) {
+    graph.link.media(command)     // ← форма обращения к клиенту
+	}
 
+	fun lockPc() { graph.link.pcRaw(PcMessages.lock()) }
+
+fun unlockPc(password: String) {
+    if (password.isBlank()) return
+    graph.link.pcRaw(PcMessages.unlock(password))
+}
+
+fun savePassword(value: String) { PcPrefs.setPassword(getApplication(), value) }
+
+fun shutdownPc() { graph.link.pcRaw(PcMessages.shutdown()) }
     fun toggleRecording() = graph.recorder.toggle()
 
     fun shiftAlarm(minutes: Int) = graph.alarms.update { it.shifted(minutes) }
