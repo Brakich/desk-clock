@@ -1,8 +1,0 @@
-2026-12-17T14:57:12.1110000Z Evaluating android.if
-2026-12-17T14:57:12.1110000Z Evaluating: success()
-2026-12-17T14:57:12.1110000Z Result: true
-2026-12-17T14:57:12.2470000Z Job is about to start running on the hosted runner: GitHub Actions 1000000014
-2026-12-17T14:57:12.2430000Z Job is waiting for a hosted runner to come online.
-2026-12-17T14:57:12.2330000Z Requested labels: ubuntu-latest
-2026-12-17T14:57:12.2330000Z Job defined at: Brakich/desk-clock/.github/workflows/build.yml@refs/heads/main
-2026-12-17T14:57:12.2330000Z Waiting for a runner to pick up this job...
