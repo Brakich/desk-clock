@@ -523,7 +523,7 @@ private fun RingingOverlay(now: Long, weather: Weather?, onSnooze: () -> Unit, o
 
 @Composable
 private fun LockCard(vm: ClockViewModel, connected: Boolean) {
-    var prompt by remember { mutableStateOf(false) }
+    val prompt = remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxWidth().clip(CardShape).background(Palette.card)
             .padding(vertical = 14.dp, horizontal = 16.dp),
@@ -540,7 +540,7 @@ private fun LockCard(vm: ClockViewModel, connected: Boolean) {
                 holdMillis = 1200L,
                 doubleTapMillis = 1000L,
                 onLock = { vm.lockPc() },
-                onUnlock = { prompt = true },
+                onUnlock = { prompt.value = true },
                 onShutdown = { vm.shutdownPc() },
             )
         }
@@ -549,14 +549,14 @@ private fun LockCard(vm: ClockViewModel, connected: Boolean) {
             color = Palette.muted, fontSize = 12.sp, maxLines = 2, textAlign = TextAlign.Center,
         )
     }
-    if (prompt) {
+    if (prompt.value) {
         PasswordPrompt(
             cardColor = Palette.card,
             innerColor = Color.Black.copy(alpha = 0.4f),
             inkColor = Palette.ink,
             mutedColor = Palette.muted,
-            onSave = { pw -> vm.savePassword(pw); vm.unlockPc(pw); prompt = false },
-            onSkip = { prompt = false },
+            onSave = { pw -> vm.savePassword(pw); vm.unlockPc(pw); prompt.value = false },
+            onSkip = { prompt.value = false },
         )
     }
 }

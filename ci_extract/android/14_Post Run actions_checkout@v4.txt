@@ -1,0 +1,10 @@
+﻿2026-12-17T14:57:55.2062295Z Post job cleanup.
+2026-12-17T14:57:55.2885723Z [command]/usr/bin/git version
+2026-12-17T14:57:55.2949168Z git version 2.56.1
+2026-12-17T14:57:55.3009140Z Temporarily overriding HOME='/home/runner/work/_temp/6a2f5f98-f8c2-40c4-a7c8-52161bd97d31' before making global git config changes
+2026-12-17T14:57:55.3010026Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T14:57:55.3015743Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/desk-clock/desk-clock
+2026-12-17T14:57:55.3061762Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T14:57:55.3100628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T14:57:55.3386312Z fatal: No url found for submodule path 'desk-clock' in .gitmodules
+2026-12-17T14:57:55.3417943Z ##[warning]The process '/usr/bin/git' failed with exit code 128

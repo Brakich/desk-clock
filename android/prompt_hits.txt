@@ -1,0 +1,5 @@
+526:    var prompt by remember { mutableStateOf(false) }
+543:                onUnlock = { prompt = true },
+552:    if (prompt) {
+558:            onSave = { pw -> vm.savePassword(pw); vm.unlockPc(pw); prompt = false },
+559:            onSkip = { prompt = false },

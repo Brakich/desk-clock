@@ -1,0 +1,33 @@
+﻿2026-12-17T14:59:04.7876045Z ##[group]Run actions/upload-artifact@v4
+2026-12-17T14:59:04.7876430Z with:
+2026-12-17T14:59:04.7876617Z   name: DeskClock-windows
+2026-12-17T14:59:04.7876854Z   path: windows/dist/DeskClock.exe
+2026-12-17T14:59:04.7877095Z   if-no-files-found: warn
+2026-12-17T14:59:04.7877303Z   compression-level: 6
+2026-12-17T14:59:04.7877504Z   overwrite: false
+2026-12-17T14:59:04.7877697Z   include-hidden-files: false
+2026-12-17T14:59:04.7877905Z env:
+2026-12-17T14:59:04.7878156Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:59:04.7878603Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-17T14:59:04.7879056Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:59:04.7879453Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:59:04.7879841Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:59:04.7880143Z ##[endgroup]
+2026-12-17T14:59:04.9983421Z (node:2120) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T14:59:04.9984837Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T14:59:05.0045889Z With the provided path, there will be 1 file uploaded
+2026-12-17T14:59:05.0055425Z Artifact name is valid!
+2026-12-17T14:59:05.0057545Z Root directory input is valid!
+2026-12-17T14:59:05.2344640Z Beginning upload of artifact content to blob storage
+2026-12-17T14:59:05.5214773Z (node:2120) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-17T14:59:05.7409655Z Uploaded bytes 8388608
+2026-12-17T14:59:06.0313707Z Uploaded bytes 16777216
+2026-12-17T14:59:06.3617616Z Uploaded bytes 25165824
+2026-12-17T14:59:06.5744326Z Uploaded bytes 33554432
+2026-12-17T14:59:06.5875324Z Uploaded bytes 33567234
+2026-12-17T14:59:06.6045859Z Finished uploading artifact content to blob storage!
+2026-12-17T14:59:06.6048718Z SHA256 digest of uploaded artifact zip is d5936f4bb23b46c9d32797310c63ed5751453bf296d9201624457019cfc807d7
+2026-12-17T14:59:06.6050860Z Finalizing artifact upload
+2026-12-17T14:59:06.9615252Z Artifact DeskClock-windows.zip successfully finalized. Artifact ID 17130228482
+2026-12-17T14:59:06.9616563Z Artifact DeskClock-windows has been successfully uploaded! Final size is 33567234 bytes. Artifact ID is 17130228482
+2026-12-17T14:59:06.9626796Z Artifact download URL: https://github.com/Brakich/desk-clock/actions/runs/50081945418/artifacts/17130228482

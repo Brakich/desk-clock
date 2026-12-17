@@ -1,0 +1,12 @@
+﻿2026-12-17T14:58:21.2051480Z ##[group]Run python -m pytest -q
+2026-12-17T14:58:21.2051873Z [36;1mpython -m pytest -q[0m
+2026-12-17T14:58:21.2132100Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-17T14:58:21.2132886Z env:
+2026-12-17T14:58:21.2133174Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:58:21.2133630Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-17T14:58:21.2134080Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:58:21.2134471Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:58:21.2134853Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-17T14:58:21.2135160Z ##[endgroup]
+2026-12-17T14:58:24.6952140Z ...............                                                          [100%]
+2026-12-17T14:58:24.6952650Z 15 passed in 1.84s
